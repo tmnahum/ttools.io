@@ -17,7 +17,7 @@ export async function onRequest({ request }) {
 
     const origin = new URL("https://ttweaks.remoth.net/" + file)
     origin.search = url.search
-    const response = await fetch(origin, { method: request.method, redirect: "error" })
+    const response = await fetch(origin, { method: request.method, redirect: "manual" })
     if (file || !response.ok || request.method === "HEAD") return response
 
     return new HTMLRewriter().on('a[href^="/ttweaks"]', {
